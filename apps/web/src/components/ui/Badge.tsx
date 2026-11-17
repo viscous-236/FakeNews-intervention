@@ -64,15 +64,16 @@ export function ScoreBadge({
   q: string;
   size?: 'sm' | 'md';
   className?: string;
-}): React.ReactElement {
+}): React.ReactElement | null {
   const value = parseFloat(q);
+  if (isNaN(value)) return null;
   const formatted = (value >= 0 ? '+' : '') + value.toFixed(1);
 
-  // Status-driven styling consistent with platform design tokens
+  // Status-driven styling consistent with platform Bayesian reputation boundaries [-1.0, +1.0]
   let toneClass = 'bg-accent-tint text-accent-ink border-accent/30';
-  if (value >= 3.0) {
+  if (value > 0.1) {
     toneClass = 'bg-positive-bg text-positive-ink border-positive/30';
-  } else if (value <= -1.5) {
+  } else if (value < -0.1) {
     toneClass = 'bg-negative-bg text-negative-ink border-negative/30';
   }
 

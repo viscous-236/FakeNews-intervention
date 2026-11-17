@@ -193,7 +193,7 @@ export function AppLayout(): React.ReactElement {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
                   <p className="truncate text-body font-medium text-ink">{user.displayName}</p>
-                  <ScoreBadge q={user.score.q} />
+                  {user.score?.q ? <ScoreBadge q={user.score.q} /> : null}
                 </div>
                 <p className="truncate text-small text-muted">@{user.username}</p>
               </div>
