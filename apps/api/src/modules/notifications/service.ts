@@ -25,6 +25,7 @@ export interface UserSummary {
   displayName: string;
   avatarUrl: string | null;
   tier: 'trusted' | 'neutral' | 'low';
+  q?: string;
 }
 
 export interface NotificationItem {

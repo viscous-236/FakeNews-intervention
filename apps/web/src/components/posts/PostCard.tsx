@@ -16,7 +16,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useDeletePost, useRetractReshare, useToggleLike } from '../../api/hooks';
 import { formatRelative, pluralize } from '../../lib/format';
 import { Avatar } from '../ui/Avatar';
-import { PostLabelBadge, TierBadge } from '../ui/Badge';
+import { PostLabelBadge, ScoreBadge, TierBadge } from '../ui/Badge';
 import { Menu } from '../ui/Menu';
 import { ConfirmDialog } from '../ui/Modal';
 import { PostBody } from './PostBody';
@@ -204,6 +204,7 @@ export function PostCard({
               </Link>
               <span className="truncate text-small text-muted">@{target.author.username}</span>
               <TierBadge tier={target.author.tier} />
+              {target.author.q !== undefined ? <ScoreBadge q={target.author.q} /> : null}
               {post.kind !== 'reshare' ? (
                 <>
                   <span className="text-small text-muted" aria-hidden="true">

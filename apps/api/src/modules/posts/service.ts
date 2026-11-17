@@ -91,6 +91,8 @@ export async function serializePost(
   client?: PoolClient,
 ): Promise<PostOutput> {
   const authorTier = tierOfValue(row.author_q);
+  const showQ = config.PUBLIC_SCORE_VISIBILITY === 'full';
+  const qStr = showQ ? parseFloat(row.author_q).toFixed(3) : undefined;
   const author: UserSummary = {
     id: row.author_id,
     username: row.author_username,
@@ -99,6 +101,7 @@ export async function serializePost(
       ? `${config.S3_PUBLIC_BASE_URL}/${row.author_avatar_media_id}`
       : null,
     tier: authorTier,
+    ...(qStr !== undefined ? { q: qStr } : {}),
   };
 
   const imagesRaw = await findPostImages(row.id, client);

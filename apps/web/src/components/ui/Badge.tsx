@@ -54,3 +54,41 @@ export function PostLabelBadge({
     </span>
   );
 }
+
+/** Displays a user's credibility score (q) prominently inline beside their name. */
+export function ScoreBadge({
+  q,
+  size = 'sm',
+  className = '',
+}: {
+  q: string;
+  size?: 'sm' | 'md';
+  className?: string;
+}): React.ReactElement {
+  const value = parseFloat(q);
+  const formatted = (value >= 0 ? '+' : '') + value.toFixed(1);
+
+  // Status-driven styling consistent with platform design tokens
+  let toneClass = 'bg-accent-tint text-accent-ink border-accent/30';
+  if (value >= 3.0) {
+    toneClass = 'bg-positive-bg text-positive-ink border-positive/30';
+  } else if (value <= -1.5) {
+    toneClass = 'bg-negative-bg text-negative-ink border-negative/30';
+  }
+
+  const sizeClass =
+    size === 'md'
+      ? 'h-6 px-2.5 text-small gap-1.5'
+      : 'h-[20px] px-1.5 text-[11px] gap-1';
+
+  return (
+    <span
+      className={`inline-flex flex-none items-center rounded-chip border font-medium whitespace-nowrap select-none ${toneClass} ${sizeClass} ${className}`}
+      title={`Credibility Score: ${q}`}
+      aria-label={`Score ${q}`}
+    >
+      <span className="text-[10px] uppercase font-bold tracking-wider opacity-70">Score</span>
+      <span className="num font-mono font-semibold">{formatted}</span>
+    </span>
+  );
+}

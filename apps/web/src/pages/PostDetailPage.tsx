@@ -8,7 +8,7 @@ import { formatRelative, pluralize } from '../lib/format';
 import { PostCard } from '../components/posts/PostCard';
 import { PostBody } from '../components/posts/PostBody';
 import { Avatar } from '../components/ui/Avatar';
-import { TierBadge } from '../components/ui/Badge';
+import { ScoreBadge, TierBadge } from '../components/ui/Badge';
 import { Button, IconButton } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/Modal';
 import {
@@ -150,6 +150,7 @@ export function PostDetailPage(): React.ReactElement {
                           </Link>
                           <span className="text-muted">@{c.author.username}</span>
                           <TierBadge tier={c.author.tier} />
+                          {c.author.q !== undefined ? <ScoreBadge q={c.author.q} /> : null}
                           <time dateTime={c.createdAt} className="text-muted">
                             {formatRelative(c.createdAt)}
                           </time>

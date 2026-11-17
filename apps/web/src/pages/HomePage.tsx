@@ -7,7 +7,7 @@ import { errorMessage } from '../api/client';
 import { Composer } from '../components/posts/Composer';
 import { PostCard } from '../components/posts/PostCard';
 import { Avatar } from '../components/ui/Avatar';
-import { TierBadge } from '../components/ui/Badge';
+import { ScoreBadge, TierBadge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Tabs } from '../components/ui/Tabs';
 import { EmptyState, ErrorState, LoadMore, LoadingRows, SectionTitle } from '../components/ui/Page';
@@ -148,6 +148,7 @@ function WhoToFollow(): React.ReactElement | null {
               <div className="flex items-center gap-2">
                 <span className="truncate text-small text-muted">@{user.username}</span>
                 <TierBadge tier={user.tier} />
+                {user.q !== undefined ? <ScoreBadge q={user.q} /> : null}
               </div>
             </div>
             <Button

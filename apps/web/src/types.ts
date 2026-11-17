@@ -52,6 +52,7 @@ export interface UserSummary {
   displayName: string;
   avatarUrl: string | null;
   tier: Tier;
+  q?: string;
 }
 
 export interface Me {

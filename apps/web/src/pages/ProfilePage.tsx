@@ -17,7 +17,7 @@ import type { UserSummary } from '../types';
 import { PostCard } from '../components/posts/PostCard';
 import { PostBody } from '../components/posts/PostBody';
 import { Avatar } from '../components/ui/Avatar';
-import { TierBadge } from '../components/ui/Badge';
+import { ScoreBadge, TierBadge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/Modal';
 import { Notice, EmptyState, ErrorState, LoadMore, LoadingRows } from '../components/ui/Page';
@@ -65,6 +65,7 @@ export function ProfilePage(): React.ReactElement {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-title text-ink">{p.displayName}</h1>
+            {p.q !== undefined ? <ScoreBadge q={p.q} size="md" /> : null}
             <TierBadge tier={p.tier} />
           </div>
           <p className="text-body text-muted">@{p.username}</p>
@@ -270,7 +271,10 @@ export function UserList({ users }: { users: UserSummary[] }): React.ReactElemen
           >
             <Avatar avatarUrl={u.avatarUrl} displayName={u.displayName} username={u.username} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-body font-medium text-ink">{u.displayName}</p>
+              <div className="flex items-center gap-2">
+                <p className="truncate text-body font-medium text-ink">{u.displayName}</p>
+                {u.q !== undefined ? <ScoreBadge q={u.q} /> : null}
+              </div>
               <p className="truncate text-small text-muted">@{u.username}</p>
             </div>
             <TierBadge tier={u.tier} />

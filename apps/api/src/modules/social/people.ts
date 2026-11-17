@@ -23,12 +23,14 @@ export interface UserPage {
 }
 
 export function toUserSummary(row: UserRow): UserSummary {
+  const showQ = config.PUBLIC_SCORE_VISIBILITY === 'full';
   return {
     id: row.id,
     username: row.username,
     displayName: row.display_name,
     avatarUrl: row.avatar_media_id ? `${config.S3_PUBLIC_BASE_URL}/${row.avatar_media_id}` : null,
     tier: tierOfValue(row.q),
+    ...(showQ ? { q: parseFloat(row.q).toFixed(3) } : {}),
   };
 }
 

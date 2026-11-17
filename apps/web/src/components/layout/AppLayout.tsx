@@ -26,6 +26,7 @@ import { useUnreadCount } from '../../api/hooks';
 import { useNotificationStream } from '../../hooks/useNotificationStream';
 import { Avatar } from '../ui/Avatar';
 import { CountBadge } from '../ui/Pill';
+import { ScoreBadge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { AccountStatusBanner } from './AccountStatusBanner';
 
@@ -190,7 +191,10 @@ export function AppLayout(): React.ReactElement {
                 size="sm"
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-body font-medium text-ink">{user.displayName}</p>
+                <div className="flex items-center gap-1.5">
+                  <p className="truncate text-body font-medium text-ink">{user.displayName}</p>
+                  <ScoreBadge q={user.score.q} />
+                </div>
                 <p className="truncate text-small text-muted">@{user.username}</p>
               </div>
               <button

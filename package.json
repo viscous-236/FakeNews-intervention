@@ -11,7 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev:api": "node --env-file=.env ./node_modules/.bin/tsx watch apps/api/src/index.ts",
+    "dev:api": "tsx watch --env-file=.env apps/api/src/index.ts",
     "dev:web": "npm run dev -w apps/web",
     "lint": "eslint .",
     "format": "prettier --write \"apps/**/*.{ts,tsx,js,cjs,mjs,css}\" \"packages/**/*.{ts,js,cjs}\" \"scripts/**/*.{ts,js,cjs,mjs}\" \"tools/**/*.{ts,js,cjs}\" \"e2e/**/*.ts\" \"*.{js,cjs,ts}\"",
@@ -19,7 +19,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
-    "db:migrate": "node --env-file=.env ./node_modules/.bin/node-pg-migrate up --migrations-dir apps/api/src/db/migrations",
+    "db:migrate": "node --env-file=.env ./node_modules/node-pg-migrate/bin/node-pg-migrate.js up --migrations-dir apps/api/src/db/migrations",
     "db:migrate:test": "npm run db:migrate:test -w apps/api",
     "docs:openapi": "tsx scripts/generate-openapi.ts"
   },
